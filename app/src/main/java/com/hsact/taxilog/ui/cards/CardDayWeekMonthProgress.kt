@@ -17,6 +17,7 @@ import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
@@ -27,7 +28,6 @@ import com.hsact.taxilog.ui.fragments.goals.GoalDataState
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import java.text.NumberFormat
-import java.util.Locale
 
 private var stringOf = ""
 private var stringDay = ""
@@ -126,8 +126,14 @@ private fun GoalProgressIndicator(
     progress: Float,
     progressP: Float,
 ) {
-    val formattedProgress = NumberFormat.getNumberInstance(Locale.getDefault()).format(progress)
-    val formattedGoal = NumberFormat.getNumberInstance(Locale.getDefault()).format(goal)
+    val locale = LocalConfiguration.current.locales[0]
+    val formatter =
+        NumberFormat.getNumberInstance(locale).apply {
+            minimumFractionDigits = 2
+            maximumFractionDigits = 2
+        }
+    val formattedProgress = formatter.format(progress)
+    val formattedGoal = formatter.format(goal)
     Column(
         modifier =
             Modifier
