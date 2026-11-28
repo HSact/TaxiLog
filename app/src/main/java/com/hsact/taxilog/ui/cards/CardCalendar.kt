@@ -62,6 +62,7 @@ fun CardCalendar(
             .getDisplayName(TextStyle.FULL_STANDALONE, locale)
             .replaceFirstChar { if (it.isLowerCase()) it.titlecase(locale) else it.toString() }
     val year = month.year
+    val canGoToNextMonth = month.isBefore(YearMonth.now())
 
     BaseCard {
         Column(modifier = Modifier.fillMaxWidth()) {
@@ -87,11 +88,13 @@ fun CardCalendar(
                     color = MaterialTheme.colorScheme.onSurface,
                     fontWeight = FontWeight.Bold,
                 )
-                IconButton(onClick = onNextMonth) {
+                IconButton(
+                    onClick = onNextMonth,
+                    enabled = canGoToNextMonth,
+                ) {
                     Icon(
                         Icons.AutoMirrored.Filled.KeyboardArrowRight,
                         contentDescription = "Next Month",
-                        tint = MaterialTheme.colorScheme.onSurface,
                     )
                 }
             }

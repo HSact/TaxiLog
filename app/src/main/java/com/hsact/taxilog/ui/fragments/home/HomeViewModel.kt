@@ -110,7 +110,9 @@ class HomeViewModel
         }
 
         fun onNextMonth() {
-            _calendarMonth.value = _calendarMonth.value.plusMonths(1)
+            if (_calendarMonth.value.isBefore(YearMonth.now())) {
+                _calendarMonth.value = _calendarMonth.value.plusMonths(1)
+            }
         }
 
         /**
