@@ -145,8 +145,10 @@ class LogFragment : Fragment() {
                                 .setDuration(400)
                                 .withEndAction {
                                     _binding?.let { b ->
-                                        b.statusComposeView.visibility = View.GONE
-                                        b.statusComposeView.alpha = 1f
+                                        if (viewModel.shifts.value.isNotEmpty() && !viewModel.isLoading.value) {
+                                            b.statusComposeView.visibility = View.GONE
+                                            b.statusComposeView.alpha = 1f
+                                        }
                                     }
                                 }
                                 .start()
@@ -170,6 +172,7 @@ class LogFragment : Fragment() {
                         }
                     } else {
                         // Loading or Empty, show status layer
+                        binding.statusComposeView.animate().cancel()
                         binding.statusComposeView.alpha = 1f
                         binding.statusComposeView.visibility = View.VISIBLE
                         binding.recyclerView.visibility = View.GONE
