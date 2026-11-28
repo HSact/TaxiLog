@@ -246,9 +246,9 @@ class ShiftFormViewModel
                 wash = uiState.wash.toString(),
                 fuelCost = uiState.fuelCost.toString(),
                 mileage = uiState.mileage.toString(),
-                taxRate = currentSettings.taxRate ?: "",
-                rentCost = currentSettings.rentCost ?: "",
-                serviceCost = currentSettings.serviceCost ?: "",
+                taxRate = if (currentSettings.taxes) currentSettings.taxRate ?: "" else "",
+                rentCost = if (currentSettings.rented) currentSettings.rentCost ?: "" else "",
+                serviceCost = if (currentSettings.service) currentSettings.serviceCost ?: "" else "",
                 consumption = currentSettings.consumption ?: "",
                 note = uiState.note.ifEmpty { null },
             )
