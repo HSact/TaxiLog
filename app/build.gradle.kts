@@ -8,8 +8,8 @@ plugins {
     alias(libs.plugins.crashlytics)
 }
 
-val vName = "1.7.3"
-val vCode = 20
+val vName = "1.7.4"
+val vCode = 21
 android {
     namespace = "com.hsact.taxilog"
     compileSdk =
